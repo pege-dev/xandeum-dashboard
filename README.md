@@ -1,36 +1,123 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Xandeum pNode Analytics Dashboard
+
+Real-time analytics dashboard for monitoring Xandeum pNode network statistics.
+
+![Dashboard Preview](./preview.png)
+
+## Features
+
+- **Network Overview** - Real-time statistics including total nodes, active nodes, storage committed, and average usage
+- **Performance Charts** - Interactive area charts showing storage usage and uptime trends
+- **Storage Distribution** - Pie chart visualization of node storage ranges
+- **Activity Feed** - Live system events and notifications
+- **Node Table** - Comprehensive list with sorting, filtering, pagination, and export (CSV/JSON)
+- **Node Details** - Modal view with detailed node information
+- **Responsive Design** - Fully responsive layout for desktop and mobile
+- **Dark Theme** - Modern glass-morphism UI with Xandeum brand colors
+
+## Tech Stack
+
+- **Framework**: Next.js 15 (App Router)
+- **Language**: TypeScript
+- **Styling**: Tailwind CSS v4
+- **Charts**: Recharts
+- **Data Fetching**: TanStack Query (React Query)
+- **RPC**: xandeum-prpc
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+
+- Node.js 18+
+- npm or yarn
+
+### Installation
+
+```bash
+cd xandeum-dashboard
+npm install
+```
+
+### Environment Setup
+
+Create `.env.local` file:
+
+```env
+NEXT_PUBLIC_RPC_URL=https://xandeum.lgns.net/prpc
+```
+
+### Development
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Build
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm start
+```
 
-## Learn More
+## Project Structure
 
-To learn more about Next.js, take a look at the following resources:
+```
+src/
+├── app/                    # Next.js App Router
+│   ├── api/rpc/           # API route for RPC proxy
+│   ├── globals.css        # Global styles
+│   ├── layout.tsx         # Root layout
+│   └── page.tsx           # Dashboard page
+├── components/
+│   ├── dashboard/         # Dashboard components
+│   │   ├── NetworkOverview.tsx
+│   │   ├── PerformanceChart.tsx
+│   │   ├── StatsCard.tsx
+│   │   ├── StorageDistribution.tsx
+│   │   └── SystemEvents.tsx
+│   ├── layout/            # Layout components
+│   │   ├── Header.tsx
+│   │   ├── Layout.tsx
+│   │   └── Sidebar.tsx
+│   └── nodes/             # Node components
+│       ├── NodeDetailModal.tsx
+│       ├── NodeTable.tsx
+│       └── StatusBadge.tsx
+├── hooks/                 # Custom React hooks
+│   ├── useNodes.ts
+│   ├── useNetworkStatus.ts
+│   └── useSearch.ts
+├── services/              # API services
+│   └── api.ts
+├── types/                 # TypeScript types
+│   └── index.ts
+└── utils/                 # Utility functions
+    ├── aggregation.ts
+    ├── export.ts
+    ├── filters.ts
+    ├── formatters.ts
+    └── nodeStatus.ts
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## API
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The dashboard fetches pNode data via the Xandeum pRPC endpoint:
 
-## Deploy on Vercel
+- `getPnodes()` - Fetches all pNode information
+- Data includes: pubkey, IP address, storage committed/used, uptime, version, status
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Scripts
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+npm run dev      # Start development server
+npm run build    # Build for production
+npm run start    # Start production server
+npm run lint     # Run ESLint
+npm run test     # Run tests
+```
+
+## License
+
+MIT
